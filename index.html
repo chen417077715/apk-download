@@ -375,7 +375,8 @@
   <!-- SECTION: primary cta -->
   <div class="cta-box">
     <button class="btn" id="mainBtn" type="button">四人斗地主下载</button>
-    <button class="btn btn-alt" id="zjhBtn" type="button">八人炸金花下载</button>
+    <button class="btn btn-alt" id="zjhBtn" type="button">炸金花下载</button>
+    <button class="btn btn-alt" id="dzBtn" type="button">德州扑克下载</button>
     <p class="hint" id="ctaHint"></p>
     <div class="btn-row">
       <button class="btn btn-ghost" id="copyPageBtn" type="button">禁止赌博只能联网与好友对战，异常联系QQ群：752892789</button>
@@ -428,8 +429,9 @@
 <script>
 /* =======================================================================
    只需要改这一段，下面都不用动。
-   apkUrl：四人斗地主的蓝奏云地址（只写网址，不要写密码、不要有空格）
-   zjhUrl：八人炸金花的蓝奏云地址（暂时没有就留空 ""，按钮会显示"待上传"）
+   apkUrl：四人斗地主的下载地址（只写网址，不要写密码、不要有空格）
+   zjhUrl：八人炸金花的下载地址（暂时没有就留空 ""）
+   dzUrl ：八人德州花的下载地址（暂时没有就留空 ""）
    sharePwd：下载提取码，会显示在页面上
    ======================================================================= */
 var CONFIG = {
@@ -441,6 +443,7 @@ var CONFIG = {
   updateDate: "2026-12-14",
   apkUrl: "https://chen417077715.github.io/apk-download/四人斗地主.apk",
   zjhUrl: "https://chen417077715.github.io/apk-download/八人炸金花.apk",
+  dzUrl: "https://chen417077715.github.io/apk-download/德州扑克.apk",
   sharePwd: "123456",
   showLockNotice: true,
   footer: "本页面仅提供安装包下载"
@@ -468,6 +471,8 @@ var CONFIG = {
     try {
       var q = new URLSearchParams(location.search);
       if (q.get("apk")) CONFIG.apkUrl = q.get("apk");
+      if (q.get("zjh")) CONFIG.zjhUrl = q.get("zjh");
+      if (q.get("dz")) CONFIG.dzUrl = q.get("dz");
       if (q.get("name")) CONFIG.appName = q.get("name");
       if (q.get("ver")) CONFIG.version = q.get("ver");
       if (q.get("size")) CONFIG.fileSize = q.get("size");
@@ -576,12 +581,17 @@ var CONFIG = {
       $("iosNotice").style.display = "";
       disableBtn("mainBtn", "苹果设备无法安装");
       disableBtn("zjhBtn", "苹果设备无法安装");
+      disableBtn("dzBtn", "苹果设备无法安装");
       $("ctaHint").textContent = "iPhone / iPad 不能安装 APK。苹果用户请用 Safari 打开游戏网页地址。";
       return;
     }
 
     if (!CONFIG.zjhUrl) {
       $("zjhBtn").textContent = "八人炸金花下载";
+    }
+
+    if (!CONFIG.dzUrl) {
+      $("dzBtn").textContent = "八人德州花下载";
     }
 
     if (!CONFIG.apkUrl) {
@@ -612,6 +622,9 @@ var CONFIG = {
     });
     $("zjhBtn").addEventListener("click", function () {
       goDownload(CONFIG.zjhUrl, "八人炸金花");
+    });
+    $("dzBtn").addEventListener("click", function () {
+      goDownload(CONFIG.dzUrl, "八人德州花");
     });
     $("copyPageBtn").addEventListener("click", function () {
       copyText(pageText(), "下载地址和提取码已复制，发给他后用浏览器打开");

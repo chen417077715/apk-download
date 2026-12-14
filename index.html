@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>游戏下载</title>
+<!-- SECTION: styles -->
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #0b1220;
+    --bg-soft: #131c2e;
+    --card: #182338;
+    --line: rgba(148, 163, 184, 0.22);
+    --text: #e8eefb;
+    --text-dim: #9fb0cc;
+    --accent: #34d399;
+    --accent-deep: #059669;
+    --warn: #fbbf24;
+    --danger: #fb7185;
+  }
+
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+
+  body {
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    min-height: 100vh;
+    background-image: radial-gradient(120% 80% at 50% 0%, #1b2842 0%, #0b1220 60%);
+    background-repeat: no-repeat;
+  }
+
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  /* SECTION: hero */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    background: linear-gradient(160deg, rgba(52, 211, 153, 0.14), rgba(15, 23, 42, 0.4));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+
+  .icon {
+    flex: 0 0 auto;
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    background: linear-gradient(150deg, #f59e0b, #ef4444 55%, #a855f7);
+    box-shadow: 0 8px 22px rgba(239, 68, 68, 0.28);
+  }
+
+  .hero-text { min-width: 0; flex: 1 1 auto; }
+
+  .hero-text h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    word-break: break-word;
+  }
+
+  .hero-text p { margin: 4px 0 0; font-size: 13px; color: var(--text-dim); }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 0;
+  }
+
+  .chip {
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.13);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--text-dim);
+    min-width: 0;
+  }
+  .chip b { color: var(--text); font-weight: 700; }
+
+  /* SECTION: cta */
+  .cta-box {
+    margin-top: 16px;
+    padding: 18px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    color: #06251a;
+    background: linear-gradient(135deg, #6ee7b7, var(--accent-deep));
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .btn:active { transform: scale(0.985); filter: brightness(1.06); }
+
+  .btn-ghost {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text);
+    border: 1px solid var(--line);
+    min-height: 46px;
+    font-size: 15px;
+    margin-top: 10px;
+  }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn-row .btn { flex: 1 1 160px; width: auto; }
+
+  .btn-alt {
+    background: linear-gradient(135deg, #c4b5fd, #7c3aed 70%, #6d28d9);
+    color: #1b1035;
+    margin-top: 12px;
+  }
+
+  .copy-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 13px;
+    border-radius: 12px;
+    border: 1px dashed rgba(148, 163, 184, 0.55);
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-all;
+    -webkit-user-select: all;
+    user-select: all;
+  }
+
+  .hint {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    word-break: break-word;
+  }
+
+  .countdown { color: var(--accent); font-weight: 800; }
+
+  /* SECTION: notices */
+  .notice {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    border: 1px solid transparent;
+  }
+  .notice strong { display: block; margin-bottom: 3px; font-size: 14px; }
+  .notice-warn { background: rgba(251, 191, 36, 0.11); border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
+  .notice-danger { background: rgba(251, 113, 133, 0.11); border-color: rgba(251, 113, 133, 0.42); color: #fecdd3; }
+  .notice-info { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.36); color: #bae6fd; }
+
+  /* SECTION: steps */
+  .card {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  ol.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 14px 34px;
+    font-size: 14px;
+    color: #cfdcf1;
+    border-left: 1px dashed var(--line);
+    margin-left: 12px;
+  }
+  ol.steps li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: -13px;
+    top: 0;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #06251a;
+    background: var(--accent);
+  }
+  ol.steps li b { color: #fff; }
+
+  /* SECTION: versions */
+  .ver-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ver-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ver-item:first-of-type { padding-top: 0; }
+  .ver-main { flex: 1 1 auto; min-width: 0; }
+  .ver-main .n { font-size: 14.5px; font-weight: 700; word-break: break-word; }
+  .ver-main .m { font-size: 12px; color: var(--text-dim); }
+  .ver-btn {
+    flex: 0 0 auto;
+    min-width: 74px;
+    min-height: 38px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .ver-btn[disabled] {
+    border-color: var(--line);
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--text-dim);
+    cursor: not-allowed;
+  }
+
+  /* SECTION: faq */
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 2px 0;
+  }
+  details:last-of-type { border-bottom: none; }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 22px 11px 0;
+    font-size: 14px;
+    font-weight: 700;
+    position: relative;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 18px;
+  }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0 0 12px; font-size: 13.5px; color: #cfdcf1; }
+
+  /* SECTION: wechat mask */
+  .mask {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(3, 7, 18, 0.94);
+    backdrop-filter: blur(3px);
+    display: none;
+    padding: 18px 16px 28px;
+    overflow-y: auto;
+  }
+  .mask.show { display: block; }
+
+  .mask-arrow {
+    text-align: right;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--warn);
+    animation: bob 1.3s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .mask-body {
+    max-width: 480px;
+    margin: 6px auto 0;
+    background: var(--card);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .mask-body h3 { margin: 0 0 6px; font-size: 18px; color: var(--warn); }
+  .mask-body > p { margin: 0 0 12px; font-size: 13.5px; color: #fde68a; }
+  .mask-body ol.steps li { color: #e8eefb; }
+
+  /* SECTION: footer */
+  .foot {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    word-break: break-word;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- SECTION: wechat mask overlay -->
+<div class="mask" id="wechatMask" role="alertdialog" aria-label="请在浏览器中打开">
+  <div class="mask-arrow">↗</div>
+  <div class="mask-body">
+    <h3>这里下载不了，请按下面操作</h3>
+    <p id="maskApp">微信 / QQ 内置浏览器会拦截安装包，必须换到手机浏览器里才能下载。</p>
+    <ol class="steps">
+      <li>点右上角 <b>⋯ 或 ···</b>（QQ 是右上角菜单）</li>
+      <li>选 <b>「在浏览器打开」</b>；找不到这个按钮就用第 3 步</li>
+      <li>选 <b>「复制链接」</b>，退出后自己打开手机浏览器，在地址栏长按粘贴并转到</li>
+    </ol>
+    <button class="btn btn-ghost" id="maskCopyBtn" type="button">复制链接</button>
+    <p class="hint">到浏览器页面后会自动开始下载，不需要再操作。</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- SECTION: hero -->
+  <div class="hero">
+    <div class="icon" id="appIcon">🎮</div>
+    <div class="hero-text">
+      <h1 id="appName">游戏名称</h1>
+      <p id="appSlogan">安卓版安装包，下载后直接安装</p>
+    </div>
+  </div>
+
+  <div class="chips">
+    <span class="chip">版本 <b id="metaVer">—</b></span>
+    <span class="chip">体积 <b id="metaSize">—</b></span>
+    <span class="chip">更新 <b id="metaDate">—</b></span>
+    <span class="chip">系统 <b>安卓 5.0 以上</b></span>
+  </div>
+
+  <!-- SECTION: primary cta -->
+  <div class="cta-box">
+    <button class="btn" id="mainBtn" type="button">四人斗地主下载</button>
+    <button class="btn btn-alt" id="zjhBtn" type="button">八人炸金花下载</button>
+    <p class="hint" id="ctaHint"></p>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="copyPageBtn" type="button">下载密码：123456</button>
+    </div>
+    <div class="copy-box" id="copyBox"></div>
+  </div>
+
+  <!-- SECTION: environment notices -->
+  <div class="notice notice-warn" id="inAppNotice" style="display:none">
+    <strong>检测到你在微信 / QQ 里打开</strong>
+    安装包在这里下载不了。点右上角菜单选「在浏览器打开」，或复制链接后用手机浏览器打开本页。
+  </div>
+
+  <div class="notice notice-danger" id="iosNotice" style="display:none">
+    <strong>这是苹果设备，这个包装不上</strong>
+    当前文件是安卓安装包（APK），iPhone 和 iPad 无法安装，也没有兼容办法。苹果用户请使用 Safari 直接打开游戏网页地址。
+  </div>
+
+  <div class="notice notice-info" id="pcNotice" style="display:none">
+    <strong>你在电脑上打开了本页</strong>
+    下载下来的文件仍然要在安卓手机上安装。把本页地址发到手机更省事。
+  </div>
+
+  <div class="notice notice-warn" id="configNotice" style="display:none">
+    <strong>下载地址还没填</strong>
+    页面已就绪，但还没绑定安装包链接。在页面源码顶部 CONFIG 里把 apkUrl 填上即可生效。
+  </div>
+
+  <!-- SECTION: install steps -->
+  <div class="card">
+    <h2>📲 装不上的话，照这个顺序来</h2>
+    <ol class="steps">
+      <li>下载完成后点开文件，系统提示<b>「禁止安装未知来源应用」</b>时，点<b>「允许本次安装」</b>或去设置里给浏览器授权。</li>
+      <li>华为、小米、OPPO、vivo 会额外弹<b>「风险提示 / 谨慎安装」</b>，选<b>「继续安装 / 已了解风险」</b>就能过。</li>
+      <li>提示<b>「应用未安装」或「解析包时出错」</b>：多半是没下完，重下一遍；或手机里已有旧版且签名不同，先卸载旧版再装。</li>
+      <li>提示<b>「与已安装应用签名不一致」</b>：这是同包名不同签名，必须先卸载旧的再装新的，否则装不上。</li>
+      <li>装好后手机管家若把应用<b>停用或卸载</b>，需要在管家里把它加入信任名单。</li>
+    </ol>
+    <div class="notice notice-info" id="lockNotice" style="display:none">
+      <strong>进入游戏要验证？</strong>
+      这个游戏首次进入需要向分享人索取一次性验证码，验证码有时效，拿到后尽快输入。
+    </div>
+  </div>
+
+  <!-- SECTION: faq -->
+  <p class="foot" id="footText">本页面仅提供安装包下载</p>
+</div>
+
+<!-- SECTION: config -->
+<script>
+/* =======================================================================
+   只需要改这一段，下面都不用动。
+   apkUrl：四人斗地主的蓝奏云地址（只写网址，不要写密码、不要有空格）
+   zjhUrl：八人炸金花的蓝奏云地址（暂时没有就留空 ""，按钮会显示"待上传"）
+   sharePwd：下载提取码，会显示在页面上
+   ======================================================================= */
+var CONFIG = {
+  appName: "四人斗地主——八人炸金花",
+  icon: "🃏",
+  slogan: "安卓版安装包 · 下载后直接安装",
+  version: "1.2",
+  fileSize: "9.6 MB",
+  updateDate: "2026-12-09",
+  apkUrl: "https://www.guangyapan.com/s/1977968356032299057_axoez109N5rsrL7J",
+  zjhUrl: "",
+  sharePwd: "123456",
+  showLockNotice: true,
+  footer: "本页面仅提供安装包下载"
+};
+/* ===== 配置结束 ===== */
+
+
+
+(function () {
+  "use strict";
+
+  var ua = navigator.userAgent || "";
+  var isWeChat = /MicroMessenger/i.test(ua);
+  var isQQ = /\bQQ\/|MQQBrowser/i.test(ua) && !isWeChat;
+  var isInApp = isWeChat || isQQ;
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var isMobileTouch = isAndroid || isIOS;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* SECTION: 支持用网址参数临时覆盖配置，便于一个页面发多个包 */
+  function readParams() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get("apk")) CONFIG.apkUrl = q.get("apk");
+      if (q.get("name")) CONFIG.appName = q.get("name");
+      if (q.get("ver")) CONFIG.version = q.get("ver");
+      if (q.get("size")) CONFIG.fileSize = q.get("size");
+      if (q.get("date")) CONFIG.updateDate = q.get("date");
+    } catch (e) { /* 老浏览器忽略参数覆盖 */ }
+  }
+  readParams();
+
+  /* SECTION: 填充静态文案（全部用 textContent，不拼 HTML） */
+  function fillStatic() {
+    document.title = CONFIG.appName + " " + CONFIG.version + " 下载";
+    $("appName").textContent = CONFIG.appName;
+    $("appIcon").textContent = CONFIG.icon || "🎮";
+    $("appSlogan").textContent = CONFIG.slogan;
+    $("metaVer").textContent = CONFIG.version || "—";
+    $("metaSize").textContent = CONFIG.fileSize || "—";
+    $("metaDate").textContent = CONFIG.updateDate || "—";
+    $("footText").textContent = CONFIG.footer || "本页面仅提供安装包下载";
+    $("maskApp").textContent =
+      (isWeChat ? "微信" : "QQ") + " 内置浏览器会拦截安装包，必须换到手机浏览器里才能下载。";
+    if (CONFIG.showLockNotice) $("lockNotice").style.display = "";
+  }
+
+  /* SECTION: 复制到剪贴板（带老浏览器与本机打开兜底） */
+  function showManual(text) {
+    var box = $("copyBox");
+    box.textContent = text;
+    box.style.display = "block";
+    flash("复制被浏览器拦住了（本机双击打开时会这样）。长按上面这段文字全选，再手动复制。");
+  }
+
+  function copyText(text, okMsg) {
+    function done() {
+      $("copyBox").style.display = "none";
+      flash(okMsg);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else showManual(text);
+      } catch (e) {
+        showManual(text);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { showManual(text); });
+    } else {
+      fallback();
+    }
+  }
+
+  function flash(msg) {
+    var el = $("ctaHint");
+    el.textContent = msg;
+    el.style.color = "var(--warn)";
+  }
+
+  /* SECTION: 下载入口（直链直接开始下载，网盘页提示提取码） */
+  function isDirectLink(url) { return /\.apk(\?|#|$)/i.test(url); }
+
+  function goDownload(url, name) {
+    if (isInApp) { $("wechatMask").classList.add("show"); return; }
+    if (isIOS) { flash("苹果设备装不了安卓安装包。"); return; }
+    if (!url) { flash(name + "的下载地址还没填，请在页面源码 CONFIG 里填上。"); return; }
+
+    if (isDirectLink(url)) {
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      flash(name + " 安装包正在下载（" + (CONFIG.fileSize || "安装包") + "），装完即可玩。");
+    } else {
+      location.href = url;
+      flash(name + " 已打开下载页" + (CONFIG.sharePwd ? "：先输提取码 " + CONFIG.sharePwd + "，再点「下载」。" : "，点页面上的「下载」。"));
+    }
+  }
+
+  function startDownload() { goDownload(CONFIG.apkUrl, "四人斗地主"); }
+
+  /* SECTION: 按环境切换界面 */
+  function disableBtn(id, text) {
+    var b = $(id);
+    b.textContent = text;
+    b.disabled = true;
+    b.style.background = "rgba(148,163,184,0.18)";
+    b.style.color = "var(--text-dim)";
+  }
+
+  function applyEnv() {
+    if (isInApp) {
+      $("wechatMask").classList.add("show");
+      $("inAppNotice").style.display = "";
+    }
+
+    if (isIOS) {
+      $("iosNotice").style.display = "";
+      disableBtn("mainBtn", "苹果设备无法安装");
+      disableBtn("zjhBtn", "苹果设备无法安装");
+      $("ctaHint").textContent = "iPhone / iPad 不能安装 APK。苹果用户请用 Safari 打开游戏网页地址。";
+      return;
+    }
+
+    if (!CONFIG.zjhUrl) {
+      $("zjhBtn").textContent = "八人炸金花（待上传）";
+    }
+
+    if (!CONFIG.apkUrl) {
+      $("configNotice").style.display = "";
+      $("mainBtn").textContent = "填写下载地址后即可下载";
+      $("ctaHint").textContent = "现在还是空页面状态，绑定安装包直链后按钮会立刻可用。";
+      return;
+    }
+
+    if (!isMobileTouch) {
+      $("pcNotice").style.display = "";
+      $("ctaHint").textContent = "电脑上点下载只会存到电脑，安装要在安卓手机上完成。";
+      return;
+    }
+
+    if (isDirectLink(CONFIG.apkUrl)) {
+      $("ctaHint").textContent = "点上面的按钮直接开始下载安装包，装完就能玩。";
+    } else if (CONFIG.sharePwd) {
+      $("ctaHint").textContent = "点下载会先打开文件分享页，输入提取码 " + CONFIG.sharePwd + " 后再点「下载」。";
+    }
+  }
+
+  /* SECTION: 事件绑定 */
+  function bind() {
+    $("mainBtn").addEventListener("click", function () {
+      if (isInApp) { $("wechatMask").classList.add("show"); return; }
+      startDownload();
+    });
+    $("zjhBtn").addEventListener("click", function () {
+      goDownload(CONFIG.zjhUrl, "八人炸金花");
+    });
+    $("copyPageBtn").addEventListener("click", function () {
+      copyText(pageText(), "下载地址和提取码已复制，发给他后用浏览器打开");
+    });
+    $("maskCopyBtn").addEventListener("click", function () {
+      copyText(pageText(), "已复制。退出微信，用手机浏览器粘贴打开");
+    });
+  }
+
+  function pageText() {
+    var t = location.href.split("?")[0];
+    if (CONFIG.sharePwd) t += "\n提取码：" + CONFIG.sharePwd;
+    return t + "\n（微信里打不开，请用浏览器打开）";
+  }
+
+  fillStatic();
+  bind();
+  applyEnv();
+})();
+</script>
+</body>
+</html>
